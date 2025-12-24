@@ -11,10 +11,10 @@ import (
 )
 
 type UserHandler struct {
-	svc *UserService
+	svc UserServiceInterface
 }
 
-func NewUserHandler(svc *UserService) *UserHandler {
+func NewUserHandler(svc UserServiceInterface) *UserHandler {
 	return &UserHandler{svc: svc}
 }
 
