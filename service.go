@@ -12,6 +12,12 @@ var (
 	ErrInvalidInput = errors.New("invalid input")
 )
 
+// UserServiceInterface defines the contract for user service
+type UserServiceInterface interface {
+	CreateUser(ctx context.Context, name, email string) (User, error)
+	GetUserByID(ctx context.Context, id int64) (User, error)
+}
+
 type UserService struct {
 	repo UserRepository
 }
